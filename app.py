@@ -1517,8 +1517,8 @@ try:
     from pydantic import BaseModel
     import edge_tts
 
-    cloud_app = FastAPI()
-    cloud_app.add_middleware(
+    app = FastAPI()
+    app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
         allow_methods=["*"],
@@ -1572,7 +1572,7 @@ async function sendToCarry(text){
 </html>
 """
 
-    @cloud_app.get("/", response_class=HTMLResponse)
+    app.get("/", response_class=HTMLResponse)
     def cloud_home():
         return CALL_SCREEN_HTML
 
@@ -1614,7 +1614,7 @@ async function sendToCarry(text){
             audio_bytes = fp.getvalue()
         return StreamingResponse(io.BytesIO(audio_bytes), media_type="audio/mpeg")
 except ImportError:
-    cloud_app = None
+    app = None
 
 if __name__ == "__main__":
     if tk is not None:
