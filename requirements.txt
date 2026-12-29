@@ -3,10 +3,3 @@ uvicorn
 requests
 edge-tts
 pydantic
-pandas
-numpy
-matplotlib
-openpyxl
-pillow
-seaborn
-scipy
